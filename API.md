@@ -13,7 +13,7 @@ Documentation of available server API hooks
 - **Parameters:**
   * string `userId` (Auth Header)
 - **Return:**
-  * object `{ day: string , locations: [ { lat: float, long: float } ] }`
+  * object `{ day: string , entries: [ { ip: string, timestamp: integer, uri: string } ] }`
 
 ## /stats/
 
