@@ -1,11 +1,26 @@
 Documentation of available server API hooks
 
+## /locations/
+- `GET` `/locations/daily?date=<integer timestamp>`
+- **Parameters:**
+  * string `userId` (Auth Header)
+- **Return:**
+  * object `{ day: string , locations: [ { lat: float, long: float } ] }`
+
+## /entries/
+
+- `GET` `/entries/by-location?date=23&lat=<float>&long=<float>`
+- **Parameters:**
+  * string `userId` (Auth Header)
+- **Return:**
+  * object `{ day: string , locations: [ { lat: float, long: float } ] }`
+
 ## /stats/
 
 #### Get amount of (unique) servers visited
 - `GET` /stats/servers
 - **Parameters:**
-  * string `userId`
+  * string `userId` (Auth Header)
 - **Return:**
   * object 
     `{ dataPoints: [ { timestamp: integer, serversVisited: integer } ] }`  
@@ -14,7 +29,7 @@ Documentation of available server API hooks
 #### Get most connected countries
 - `GET` /stats/countries
 - **Parameters:**
-  * string `userId`
+  * string `userId` (Auth Header)
 - **Return:**
   * object 
     `{
@@ -27,10 +42,10 @@ Documentation of available server API hooks
 #### Upload tracking data
 - `POST` /upload
 - **Parameters:**
-    * object data `{
+  * object data `{
             keys: Array,
             entries: Array
-        }`
-  * string `userId`
+      }`
+  * string `userId` (Auth Header)
 - **Return:**
-  * "hello world"
+  * 204 No content – empty
